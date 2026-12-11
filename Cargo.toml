@@ -18,7 +18,7 @@ logging_log = ["log"]
 
 [dependencies]
 # Required for all the middleware types and utilities
-actix-web = "4.13"
+actix-web = { version = "4.13", default-features = false }
 # Used for `actix_service::forward_ready!(service)` macro
 actix-service = "2.0"
 # Parses and serializes query strings
@@ -31,6 +31,7 @@ tracing = { version = "0.1", optional = true }
 log = { version = "0.4", optional = true }
 
 [dev-dependencies]
+actix-web = { version = "4.13", default-features = false, features = ["macros"] }
 # Read the logs during testing
 test-log = { version = "0.2", default-features = false, features = ["trace"] }
 tracing-subscriber = { version = "0.3", default-features = false, features = [
